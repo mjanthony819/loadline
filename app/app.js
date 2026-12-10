@@ -257,8 +257,9 @@ function renderModelCard() {
 
   const names = { early_logreg: 'Logistic · before results', early_gbm: 'Boosted trees · before results', term1_logreg: 'Logistic · after semester 1', term1_gbm: 'Boosted trees · after semester 1' };
   const t = $('#results-table');
+  const order = ['early_logreg', 'early_gbm', 'term1_logreg', 'term1_gbm'];
   t.innerHTML = `<thead><tr><th>Model</th><th>CV AUC (5-fold, train)</th><th>Test AUC</th><th>Test PR-AUC</th><th>Test Brier</th></tr></thead><tbody>${
-    Object.entries(d.models).map(([k, v]) => `<tr class="${k === 'term1_logreg' ? 'is-chosen' : ''}">
+    order.map(k => [k, d.models[k]]).map(([k, v]) => `<tr class="${k === 'term1_logreg' ? 'is-chosen' : ''}">
       <td>${names[k]}</td>
       <td class="num">${fmt(v.cv_auc_mean, 3)} ± ${fmt(v.cv_auc_sd, 3)}</td>
       <td class="num">${fmt(v.test_auc, 3)}</td>
