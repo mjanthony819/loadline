@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loadline — a private term-load check for students</title>
+<meta name="description" content="Loadline compares your term so far with 4,424 real students and tells you where the load is likely to break — and what would change it. Everything runs in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" data-view="check">LOADLINE<span>.</span></a>
+  <nav class="nav">
+    <button class="nav-btn is-on" data-view="check">Check</button>
+    <button class="nav-btn" data-view="card">Model card</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ CHECK ============ -->
+  <section id="view-check" class="view">
+    <div class="hero">
+      <h1>Where does this term actually stand?</h1>
+      <p class="lede">
+        Loadline compares the numbers you already have — units enrolled, units passed, average grade —
+        against 4,424 students who have already finished or left a degree.
+        It shows where the load tends to break, and what would move it.
+      </p>
+      <p class="privacy"><span class="dot"></span> Runs entirely in this page. Nothing is uploaded, no account, no tracking.</p>
+    </div>
+
+    <form id="check-form" class="panel" autocomplete="off">
+      <fieldset class="mode">
+        <legend>When are you checking?</legend>
+        <div class="seg">
+          <button type="button" class="seg-btn" data-mode="early">Before results</button>
+          <button type="button" class="seg-btn is-on" data-mode="term1">After semester 1</button>
+        </div>
+        <p class="hint" id="mode-hint">Uses end-of-semester-1 numbers. This is the stronger model: AUC 0.90 on held-out data.</p>
+      </fieldset>
+
+      <div class="grid" id="fields-core"></div>
+
+      <details class="advanced">
+        <summary>More detail (optional)</summary>
+        <p class="hint">Leave anything blank and Loadline uses the median of the 4,424 students. These fields carry little weight.</p>
+        <div class="grid" id="fields-advanced"></div>
+      </details>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="run">Check my term</button>
+        <button type="button" class="ghost" id="sample">Fill a sample student</button>
+      </div>
+      <p class="err" id="err" hidden></p>
+    </form>
+
+    <!-- result -->
+    <section id="result" class="panel result" hidden>
+      <div class="result-head">
+        <div>
+          <p class="eyebrow" id="band-label">—</p>
+          <div class="big"><span id="risk">—</span><span class="pct">%</span></div>
+          <p class="caption" id="risk-caption">—</p>
+        </div>
+        <div class="gauge" id="gauge">
+          <div class="gauge-track"><div class="gauge-marker" id="marker"></div></div>
+          <div class="gauge-ticks"><span>0</span><span>15</span><span>35</span><span>60</span><span>100</span></div>
+        </div>
+      </div>
+
+      <p class="band-note" id="band-note"></p>
+
+      <h2 class="sec">What is pushing this number</h2>
+      <ul class="drivers" id="drivers"></ul>
+
+      <h2 class="sec">What would change it</h2>
+      <div class="whatif">
+        <label class="wi-row">
+          <span>Units passed in semester 1 <b id="wi-approved-out">—</b></span>
+          <input type="range" id="wi-approved" min="0" max="12" step="1">
+        </label>
+        <label class="wi-row">
+          <span>Average grade (0–20) <b id="wi-grade-out">—</b></span>
+          <input type="range" id="wi-grade" min="0" max="20" step="0.1">
+        </label>
+        <p class="wi-summary" id="wi-summary"></p>
+      </div>
+
+      <div class="limits">
+        <h2 class="sec">Read this before you act on it</h2>
+        <ul>
+          <li>This is a comparison, not a prophecy. It says how students with numbers like yours ended up, not what will happen to you.</li>
+          <li>The model was trained on students at one Portuguese higher-education institution (2008–2019 cohorts). Nothing here was trained on Indian colleges, on your college, or on you.</li>
+          <li>It sees administrative numbers only. It knows nothing about your health, money, family, or how hard you are actually working.</li>
+          <li>Risk bands are coarse on purpose. A few points either way is noise.</li>
+        </ul>
+        <button class="link" data-view="card">See the full model card →</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ MODEL CARD ============ -->
+  <section id="view-card" class="view" hidden>
+    <div class="hero">
+      <h1>Model card</h1>
+      <p class="lede">Every number Loadline shows comes from the evaluation below. Nothing here is illustrative.</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="sec first">Data</h2>
+      <table class="kv" id="data-table"></table>
+
+      <h2 class="sec">How the model was built</h2>
+      <ul class="prose">
+        <li>Target: <b>left without finishing</b> (Dropout) versus Enrolled or Graduate.</li>
+        <li>One stratified 80/20 split, seed 20261210. The 20% test set was scored once and never used for choices.</li>
+        <li>Model selection used 5-fold cross-validation inside the training split only.</li>
+        <li>Two feature sets: <b>before results</b> (enrolment information, 16 features) and <b>after semester 1</b> (adds 5 semester-1 numbers, 21 features).</li>
+        <li>Loadline ships the logistic regression. Its contributions are exact: each bar in the result is a coefficient times a scaled input, not an approximation.</li>
+      </ul>
+
+      <h2 class="sec">Results on the held-out test set</h2>
+      <div class="tablewrap"><table class="grid-table" id="results-table"></table></div>
+      <p class="hint" id="results-note"></p>
+
+      <h2 class="sec">Calibration</h2>
+      <p class="hint">Each row: students the model scored in that range, and how many of them actually left.</p>
+      <div class="tablewrap"><table class="grid-table" id="calib-table"></table></div>
+
+      <h2 class="sec">Confusion matrix at 0.5 (after semester 1)</h2>
+      <div class="tablewrap"><table class="grid-table" id="conf-table"></table></div>
+
+      <h2 class="sec">Known limits</h2>
+      <ul class="prose">
+        <li>One institution, one country, cohorts up to 2019. The base rate here is 32% dropout, which is far higher than most Indian engineering colleges.</li>
+        <li>The features are administrative. Study hours, sleep, money stress and mental health are missing, and they matter.</li>
+        <li>The mid-band is the least trustworthy: predictions between 0.35 and 0.60 are where calibration drifts most.</li>
+        <li>Grades are on the Portuguese 0–20 scale. Other systems need converting, and the conversion is approximate.</li>
+        <li>No fairness audit beyond a spot check by scholarship status and gender; both shift the score, and we have not proven the shift is justified.</li>
+      </ul>
+
+      <h2 class="sec">What we did not do</h2>
+      <ul class="prose">
+        <li>No personal data, no uploads, no accounts. The model is a JSON file in this page.</li>
+        <li>No claim that this predicts an individual. It reports a rate among similar students.</li>
+        <li>No tuning on the test set, no cherry-picked metric, no "accuracy" headline on an imbalanced target.</li>
+      </ul>
+
+      <h2 class="sec">Source</h2>
+      <p class="hint" id="source"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Loadline</span>
+  <span>Built for Ryze Hacks 2026 · Student Wellbeing &amp; Productivity</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
