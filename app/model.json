@@ -1,0 +1,770 @@
+{
+ "dataset": {
+  "name": "Predict students dropout and academic success (UCI 697)",
+  "n_rows": 4424,
+  "n_features": 16,
+  "target": "Dropout (1) vs Enrolled/Graduate (0)",
+  "positive_rate": 0.3212,
+  "train_rows": 3539,
+  "test_rows": 885,
+  "class_counts": {
+   "Graduate": 2209,
+   "Dropout": 1421,
+   "Enrolled": 794
+  },
+  "test_positive_rate": 0.3209
+ },
+ "models": {
+  "early_logreg": {
+   "features": 16,
+   "cv_auc_mean": 0.7849,
+   "cv_auc_sd": 0.015,
+   "test_auc": 0.8149,
+   "test_pr_auc": 0.7113,
+   "test_brier": 0.1555,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 167,
+     "pred": 0.0735,
+     "obs": 0.0539
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 141,
+     "pred": 0.1595,
+     "obs": 0.156
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 235,
+     "pred": 0.2402,
+     "obs": 0.2298
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 139,
+     "pred": 0.3414,
+     "obs": 0.3885
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 70,
+     "pred": 0.4486,
+     "obs": 0.5571
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 32,
+     "pred": 0.5481,
+     "obs": 0.5312
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 45,
+     "pred": 0.8646,
+     "obs": 0.9111
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 26,
+     "pred": 0.9305,
+     "obs": 0.9231
+    }
+   ],
+   "coef": [
+    -0.076424,
+    0.141408,
+    0.015272,
+    -0.059989,
+    0.086641,
+    -0.113567,
+    0.074421,
+    -0.213803,
+    0.030098,
+    0.0054,
+    0.156629,
+    -0.837632,
+    0.286876,
+    -0.501915,
+    0.369816,
+    -0.112774
+   ],
+   "mean": [
+    1.169539,
+    18.663464,
+    1.738344,
+    8820.104832,
+    0.889799,
+    4.605821,
+    132.704465,
+    127.017915,
+    0.551568,
+    0.01215,
+    0.117265,
+    0.877084,
+    0.35462,
+    0.243854,
+    23.261656,
+    0.026279
+   ],
+   "scale": [
+    0.581886,
+    17.484698,
+    1.322283,
+    2131.183622,
+    0.31314,
+    10.222768,
+    13.240443,
+    14.531306,
+    0.497334,
+    0.109557,
+    0.321736,
+    0.328341,
+    0.478398,
+    0.429406,
+    7.56809,
+    0.159963
+   ],
+   "intercept": -0.872021,
+   "feature_names": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International"
+   ],
+   "confusion": [
+    [
+     574,
+     27
+    ],
+    [
+     178,
+     106
+    ]
+   ]
+  },
+  "early_logreg_cal": {
+   "features": 16,
+   "cv_auc_mean": 0.7854,
+   "cv_auc_sd": 0.0146,
+   "test_auc": 0.815,
+   "test_pr_auc": 0.7102,
+   "test_brier": 0.1549,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 145,
+     "pred": 0.0638,
+     "obs": 0.0621
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 214,
+     "pred": 0.1552,
+     "obs": 0.1262
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 172,
+     "pred": 0.2472,
+     "obs": 0.2558
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 111,
+     "pred": 0.354,
+     "obs": 0.3333
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 118,
+     "pred": 0.4329,
+     "obs": 0.5339
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 28,
+     "pred": 0.5383,
+     "obs": 0.6786
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 24,
+     "pred": 0.8598,
+     "obs": 0.875
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 47,
+     "pred": 0.9302,
+     "obs": 0.9362
+    }
+   ]
+  },
+  "early_gbm": {
+   "features": 16,
+   "cv_auc_mean": 0.7916,
+   "cv_auc_sd": 0.0162,
+   "test_auc": 0.7858,
+   "test_pr_auc": 0.6959,
+   "test_brier": 0.1619,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 252,
+     "pred": 0.0602,
+     "obs": 0.1071
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 209,
+     "pred": 0.1445,
+     "obs": 0.201
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 109,
+     "pred": 0.2518,
+     "obs": 0.2844
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 84,
+     "pred": 0.3473,
+     "obs": 0.3452
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 58,
+     "pred": 0.4473,
+     "obs": 0.4655
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 46,
+     "pred": 0.5467,
+     "obs": 0.4565
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 32,
+     "pred": 0.6445,
+     "obs": 0.6875
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 25,
+     "pred": 0.854,
+     "obs": 0.88
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 53,
+     "pred": 0.9553,
+     "obs": 0.9434
+    }
+   ]
+  },
+  "term1_logreg": {
+   "features": 21,
+   "cv_auc_mean": 0.8865,
+   "cv_auc_sd": 0.011,
+   "test_auc": 0.8958,
+   "test_pr_auc": 0.867,
+   "test_brier": 0.1035,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 373,
+     "pred": 0.0621,
+     "obs": 0.0751
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 172,
+     "pred": 0.1437,
+     "obs": 0.1163
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 53,
+     "pred": 0.2492,
+     "obs": 0.2453
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 62,
+     "pred": 0.3446,
+     "obs": 0.4355
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 27,
+     "pred": 0.4428,
+     "obs": 0.5556
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 23,
+     "pred": 0.5487,
+     "obs": 0.8261
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 21,
+     "pred": 0.6573,
+     "obs": 0.7143
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 45,
+     "pred": 0.8613,
+     "obs": 0.9111
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 90,
+     "pred": 0.9565,
+     "obs": 0.9889
+    }
+   ],
+   "coef": [
+    -0.130198,
+    0.02402,
+    0.049064,
+    0.005982,
+    0.061053,
+    -0.111304,
+    0.077529,
+    -0.06439,
+    0.138611,
+    0.006621,
+    0.161989,
+    -0.799577,
+    0.188707,
+    -0.314264,
+    0.433984,
+    -0.123951,
+    1.284652,
+    -0.066982,
+    -2.044653,
+    -0.220906,
+    -0.184351
+   ],
+   "mean": [
+    1.169539,
+    18.663464,
+    1.738344,
+    8820.104832,
+    0.889799,
+    4.605821,
+    132.704465,
+    127.017915,
+    0.551568,
+    0.01215,
+    0.117265,
+    0.877084,
+    0.35462,
+    0.243854,
+    23.261656,
+    0.026279,
+    6.248375,
+    8.309127,
+    4.6564,
+    10.574353,
+    0.134501
+   ],
+   "scale": [
+    0.581886,
+    17.484698,
+    1.322283,
+    2131.183622,
+    0.31314,
+    10.222768,
+    13.240443,
+    14.531306,
+    0.497334,
+    0.109557,
+    0.321736,
+    0.328341,
+    0.478398,
+    0.429406,
+    7.56809,
+    0.159963,
+    2.494451,
+    4.192453,
+    3.101385,
+    4.886347,
+    0.668167
+   ],
+   "intercept": -0.946374,
+   "feature_names": [
+    "Marital status",
+    "Application mode",
+    "Application order",
+    "Course",
+    "Daytime/evening attendance",
+    "Previous qualification",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Displaced",
+    "Educational special needs",
+    "Debtor",
+    "Tuition fees up to date",
+    "Gender",
+    "Scholarship holder",
+    "Age at enrollment",
+    "International",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)"
+   ],
+   "confusion": [
+    [
+     584,
+     17
+    ],
+    [
+     103,
+     181
+    ]
+   ]
+  },
+  "term1_logreg_cal": {
+   "features": 21,
+   "cv_auc_mean": 0.8861,
+   "cv_auc_sd": 0.0108,
+   "test_auc": 0.8965,
+   "test_pr_auc": 0.8667,
+   "test_brier": 0.1016,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 430,
+     "pred": 0.0651,
+     "obs": 0.0791
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 124,
+     "pred": 0.1341,
+     "obs": 0.121
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 27,
+     "pred": 0.2499,
+     "obs": 0.2222
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 58,
+     "pred": 0.3479,
+     "obs": 0.3621
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 45,
+     "pred": 0.4453,
+     "obs": 0.5556
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.7,
+     "n": 29,
+     "pred": 0.6491,
+     "obs": 0.7586
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 20,
+     "pred": 0.7452,
+     "obs": 0.9
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 51,
+     "pred": 0.8434,
+     "obs": 0.9216
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 86,
+     "pred": 0.963,
+     "obs": 0.9884
+    }
+   ]
+  },
+  "term1_gbm": {
+   "features": 21,
+   "cv_auc_mean": 0.888,
+   "cv_auc_sd": 0.0128,
+   "test_auc": 0.898,
+   "test_pr_auc": 0.8619,
+   "test_brier": 0.1057,
+   "baseline_brier": 0.2179,
+   "reliability": [
+    {
+     "lo": 0.0,
+     "hi": 0.1,
+     "n": 429,
+     "pred": 0.0479,
+     "obs": 0.0699
+    },
+    {
+     "lo": 0.1,
+     "hi": 0.2,
+     "n": 130,
+     "pred": 0.1414,
+     "obs": 0.1692
+    },
+    {
+     "lo": 0.2,
+     "hi": 0.3,
+     "n": 49,
+     "pred": 0.2543,
+     "obs": 0.3265
+    },
+    {
+     "lo": 0.3,
+     "hi": 0.4,
+     "n": 42,
+     "pred": 0.3445,
+     "obs": 0.4524
+    },
+    {
+     "lo": 0.4,
+     "hi": 0.5,
+     "n": 33,
+     "pred": 0.4498,
+     "obs": 0.4545
+    },
+    {
+     "lo": 0.5,
+     "hi": 0.6,
+     "n": 21,
+     "pred": 0.5501,
+     "obs": 0.7619
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.8,
+     "n": 22,
+     "pred": 0.7472,
+     "obs": 0.7273
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.9,
+     "n": 38,
+     "pred": 0.854,
+     "obs": 0.9474
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 105,
+     "pred": 0.9658,
+     "obs": 0.981
+    }
+   ]
+  }
+ },
+ "defaults": {
+  "Marital status": 1.0,
+  "Application mode": 17.0,
+  "Application order": 1.0,
+  "Course": 9238.0,
+  "Daytime/evening attendance": 1.0,
+  "Previous qualification": 1.0,
+  "Previous qualification (grade)": 133.1,
+  "Admission grade": 126.1,
+  "Displaced": 1.0,
+  "Educational special needs": 0.0,
+  "Debtor": 0.0,
+  "Tuition fees up to date": 1.0,
+  "Gender": 0.0,
+  "Scholarship holder": 0.0,
+  "Age at enrollment": 20.0,
+  "International": 0.0,
+  "Curricular units 1st sem (enrolled)": 6.0,
+  "Curricular units 1st sem (evaluations)": 8.0,
+  "Curricular units 1st sem (approved)": 5.0,
+  "Curricular units 1st sem (grade)": 12.2857,
+  "Curricular units 1st sem (without evaluations)": 0.0
+ },
+ "ranges": {
+  "Marital status": [
+   1.0,
+   6.0
+  ],
+  "Application mode": [
+   1.0,
+   57.0
+  ],
+  "Application order": [
+   0.0,
+   9.0
+  ],
+  "Course": [
+   33.0,
+   9991.0
+  ],
+  "Daytime/evening attendance": [
+   0.0,
+   1.0
+  ],
+  "Previous qualification": [
+   1.0,
+   43.0
+  ],
+  "Previous qualification (grade)": [
+   95.0,
+   190.0
+  ],
+  "Admission grade": [
+   95.0,
+   190.0
+  ],
+  "Displaced": [
+   0.0,
+   1.0
+  ],
+  "Educational special needs": [
+   0.0,
+   1.0
+  ],
+  "Debtor": [
+   0.0,
+   1.0
+  ],
+  "Tuition fees up to date": [
+   0.0,
+   1.0
+  ],
+  "Gender": [
+   0.0,
+   1.0
+  ],
+  "Scholarship holder": [
+   0.0,
+   1.0
+  ],
+  "Age at enrollment": [
+   17.0,
+   70.0
+  ],
+  "International": [
+   0.0,
+   1.0
+  ],
+  "Curricular units 1st sem (enrolled)": [
+   0.0,
+   26.0
+  ],
+  "Curricular units 1st sem (evaluations)": [
+   0.0,
+   45.0
+  ],
+  "Curricular units 1st sem (approved)": [
+   0.0,
+   26.0
+  ],
+  "Curricular units 1st sem (grade)": [
+   0.0,
+   18.875
+  ],
+  "Curricular units 1st sem (without evaluations)": [
+   0.0,
+   12.0
+  ]
+ },
+ "bands": [
+  {
+   "lo": 0,
+   "hi": 0.15,
+   "n": 484,
+   "observed": 0.079
+  },
+  {
+   "lo": 0.15,
+   "hi": 0.35,
+   "n": 151,
+   "observed": 0.245
+  },
+  {
+   "lo": 0.35,
+   "hi": 0.6,
+   "n": 75,
+   "observed": 0.627
+  },
+  {
+   "lo": 0.6,
+   "hi": 1.0,
+   "n": 175,
+   "observed": 0.926
+  }
+ ]
+}
