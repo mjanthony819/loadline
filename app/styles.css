@@ -134,3 +134,9 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}
   border-top:1px solid var(--ink);padding:1.2rem clamp(1rem,4vw,2.5rem);
   color:var(--muted);font-size:.8rem;
 }
+
+@media(max-width:560px){
+  .driver{grid-template-columns:1fr;gap:.4rem;padding-bottom:.35rem}
+  .driver .name{font-size:.9rem}
+  .driver .barwrap{width:100%}
+}
